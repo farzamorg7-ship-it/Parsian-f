@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Production: require valid certificates. -->
+    <base-config>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Example of domain-specific configuration (replace bank.example.com) -->
+    <domain-config>
+        <domain includeSubdomains="true">bank.example.com</domain>
+        <!-- You can add certificate-pinning here or rely on CertificatePinner in code -->
+    </domain-config>
+
+    <!-- For debug only (do NOT enable in production)
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+    -->
+</network-security-config>
